@@ -5,10 +5,15 @@
   <b>Emran Azizi</b>
 </p>
 
-<p align="center">
-  <b>Website:</b>
-  <a href="https://emranwebsite7.pythonanywhere.com">emranwebsite7.pythonanywhere.com</a>
-</p>
+---
+
+## Website
+
+**https://emranwebsite7.pythonanywhere.com**
+
+| User ID | Password |
+|---------|----------|
+| `Attendance` | `12345` |
 
 ---
 
@@ -60,13 +65,8 @@ This is the menu you will see:
 Choose an option (0-7):
 ```
 
-The website version is online at
-https://emranwebsite7.pythonanywhere.com, so it does not need to be run
-on your computer. Website login:
-
-| User ID | Password |
-|---------|----------|
-| `Attendance` | `12345` |
+The website version is online (link at the top), so it does not need to be
+run on your computer.
 
 ---
 
