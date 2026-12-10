@@ -7,7 +7,7 @@
 </head>
 <body>
 
-    <!-- Basic navigation -->
+    <!-- Navigation -->
     <nav>
         <a href="{{ url_for('dashboard') }}">Dashboard</a> |
         <a href="{{ url_for('logout') }}">Logout</a>
@@ -16,12 +16,12 @@
     <h1>Dashboard</h1>
     <p>Welcome, Teacher. Open a course to take attendance.</p>
 
-    <!-- Messages sent from Flask -->
+    <!-- Messages -->
     {% for message in get_flashed_messages() %}
         <p class="message">{{ message }}</p>
     {% endfor %}
 
-    <!-- One row for each course -->
+    <!-- Courses -->
     <h2>Courses</h2>
     <table>
         <tr>
@@ -42,7 +42,7 @@
         {% endfor %}
     </table>
 
-    <!-- Form to add a new course (sent to add_course() in app.py) -->
+    <!-- Add course -->
     <h2>Add Course</h2>
     <div class="box">
         <form action="{{ url_for('add_course') }}" method="post">

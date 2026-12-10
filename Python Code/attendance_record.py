@@ -1,30 +1,13 @@
-"""
-attendance_record.py
-
-This module contains the AttendanceRecord class.
-An AttendanceRecord object stores whether one student was present,
-late or absent for one course on one date.
-"""
+"""AttendanceRecord class for the attendance system."""
 
 
 class AttendanceRecord:
-    """Represents one attendance entry for a student."""
+    """One attendance entry for a student."""
 
-    # The only statuses that are allowed.
     VALID_STATUSES = ["Present", "Late", "Absent"]
 
     def __init__(self, student_id, course_code, date, status):
-        """Create a new AttendanceRecord object.
-
-        Args:
-            student_id (str): The ID of the student, for example "GH1030615".
-            course_code (str): The code of the course, for example "C001".
-            date (str): The date in the format YYYY-MM-DD.
-            status (str): "Present", "Late" or "Absent".
-
-        Raises:
-            ValueError: If the status is not one of VALID_STATUSES.
-        """
+        """Create a record."""
         self.student_id = student_id
         self.course_code = course_code
         self.date = date
@@ -32,41 +15,57 @@ class AttendanceRecord:
         self.set_status(status)
 
     def set_status(self, status):
-        """Change the status of this record.
-
-        Raises:
-            ValueError: If the status is not one of VALID_STATUSES.
-        """
+        """Change the status."""
         if status not in AttendanceRecord.VALID_STATUSES:
             raise ValueError("Status must be Present, Late or Absent.")
         self.status = status
 
     def is_present(self):
-        """Return True if the student was present (on time)."""
+        """Check if the student was present."""
         return self.status == "Present"
 
     def is_late(self):
-        """Return True if the student came late."""
+        """Check if the student was late."""
         return self.status == "Late"
 
     def belongs_to(self, student_id):
-        """Return True if this record belongs to the given student."""
+        """Check if the record is for this student."""
         return self.student_id == student_id
 
     def is_for_course(self, course_code):
-        """Return True if this record is for the given course."""
+        """Check if the record is for this course."""
         return self.course_code == course_code
 
     def is_same_class(self, student_id, course_code, date):
-        """Return True if this record is for the same student, course
-        and date.
-        """
+        """Check if the record is for this student, course and date."""
         return (
             self.belongs_to(student_id)
             and self.is_for_course(course_code)
             and self.date == date
         )
 
+    def get_date(self):
+        """Return the date."""
+        return self.date
+
     def to_csv_row(self):
-        """Return the record's data as a list, ready to write to a CSV file."""
+        """Return the record as a CSV row."""
         return [self.student_id, self.course_code, self.date, self.status]
+
+
+# Quick test
+if __name__ == "__main__":
+    print("Testing the AttendanceRecord class")
+    record = AttendanceRecord("GH1030615", "C001", "2026-12-01", "Present")
+    print("Record:", record.to_csv_row())
+    print("Present?", record.is_present(), " Late?", record.is_late())
+
+    record.set_status("Late")
+    print("After changing it to Late:", record.status)
+
+    try:
+        AttendanceRecord("GH1030615", "C001", "2026-12-01", "Sick")
+    except ValueError as error:
+        print("A wrong status is refused:", error)
+    print()
+    print("To use the full program, run:  python main.py")

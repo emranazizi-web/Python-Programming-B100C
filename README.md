@@ -18,6 +18,24 @@ Created by **Emran Azizi** for the module
 
 ---
 
+## 🖥️ Terminal Version – `main.py`
+
+`main.py` runs the system in the terminal. It uses the same classes as the
+website and only needs normal Python, so **nothing has to be installed**.
+Download the project (Code → Download ZIP), open a terminal in the
+`Python Code` folder and run:
+
+```bash
+python main.py
+```
+
+The menu lets you do everything the website does: show courses, add a
+course, add or remove students, take attendance (P / L / A) and see a
+student's records. If there is no data yet, the 3 courses and 3 students
+are created automatically.
+
+---
+
 ## 🛠️ Built With
 
 | Language / Tool | Used for |
@@ -51,17 +69,17 @@ Created by **Emran Azizi** for the module
 
 | Requirement | Where |
 |-------------|-------|
-| 4 classes | `Student`, `Course`, `AttendanceRecord`, `AttendanceSystem` |
-| 4+ methods per class | 5, 6, 7 and 24 methods |
+| 4 classes | `Student`, `Course`, `AttendanceRecord`, `AttendanceSystem` (+ `TerminalMenu` in main.py) |
+| 4+ methods per class | 5, 6, 8 and 26 methods (`TerminalMenu`: 12) |
 | Objects and attributes | e.g. `student.name`, `course.course_code`, `record.status` |
 | Loops | `for` loops to load and search data, a `while` loop in `make_course_code()` |
 | Conditional statements | `if` / `elif` / `else` for login, dates, statuses and limits |
 | File reading and writing | `read_csv_file()` and `write_csv_file()` with the `csv` module |
 | Exception handling | `try` / `except` for missing files, bad data and invalid input |
-| Multiple modules | 5 Python files that import each other |
+| Multiple modules | 6 Python files; `main.py` and `app.py` both use `attendance_system.py`, which uses the other 3 |
 | PEP 8 | All Python files pass `pycodestyle` |
 | Comments and docstrings | Every module, class and method is documented |
-| Interactive functionality | Web forms for every action |
+| Interactive functionality | Web forms on the website, and a terminal menu with `input()` in main.py |
 
 ---
 
@@ -70,7 +88,8 @@ Created by **Emran Azizi** for the module
 ```
 Student_Attendance_System/
 ├── Python Code/
-│   ├── app.py                  # Flask routes (connects pages to Python)
+│   ├── main.py                 # Terminal version (start here)
+│   ├── app.py                  # Website version: Flask routes
 │   ├── attendance_system.py    # AttendanceSystem class – main logic
 │   ├── student.py              # Student class
 │   ├── course.py               # Course class
@@ -83,16 +102,27 @@ Student_Attendance_System/
 
 ---
 
-## 💻 Run on Your Computer
+## 💻 Run the Website on Your Computer
 
-You need **Python 3.10 or newer**.
+The website is already online (link above). To run it locally you need
+**Python 3.10 or newer** and Flask.
+
+**1. Install Flask** (only once):
 
 ```bash
 pip install flask
+```
+
+**2. Start the website.** The program is in the `Python Code` folder.
+Either open `Python Code/app.py` in your Python editor and press **Run**,
+or type this in a terminal opened in the project folder:
+
+```bash
 python "Python Code/app.py"
 ```
 
-Then open **http://127.0.0.1:5000** in your browser.
+**3. Open http://127.0.0.1:5000** in your browser and log in with
+`Attendance` / `12345`. Press `Ctrl + C` in the terminal to stop.
 
 ---
 

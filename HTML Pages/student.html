@@ -7,7 +7,7 @@
 </head>
 <body>
 
-    <!-- Basic navigation -->
+    <!-- Navigation -->
     <nav>
         <a href="{{ url_for('dashboard') }}">Dashboard</a> |
         <a href="{{ url_for('logout') }}">Logout</a>
@@ -18,7 +18,7 @@
     <p><strong>Student ID:</strong> {{ student.student_id }}</p>
     <p><strong>Course:</strong> {{ course.course_name }} ({{ course.course_code }})</p>
 
-    <!-- Summary of this student in this course -->
+    <!-- Summary -->
     <h2>Attendance Summary</h2>
     <table>
         <tr>
@@ -38,7 +38,7 @@
     </table>
     <p class="note">Late counts as attended in the percentage.</p>
 
-    <!-- Every record of this student in this course -->
+    <!-- Records -->
     <h2>Records</h2>
     {% if records %}
         <table>

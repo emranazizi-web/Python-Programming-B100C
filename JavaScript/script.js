@@ -1,7 +1,4 @@
-// A small amount of JavaScript to help the pages.
-// The real application logic is done in Python (Flask).
-
-// ----- Login page: check that both boxes are filled in -----
+// Login: check that both boxes are filled in
 var loginForm = document.getElementById("login-form");
 
 if (loginForm) {
@@ -10,14 +7,14 @@ if (loginForm) {
         var password = document.getElementById("password").value.trim();
 
         if (username === "" || password === "") {
-            event.preventDefault();  // stop the form from being sent
+            event.preventDefault();
             document.getElementById("error-message").textContent =
                 "Please enter your User ID and password.";
         }
     });
 }
 
-// ----- Course page: ask before removing a student -----
+// Course page: confirm before removing a student
 var removeButtons = document.querySelectorAll(".remove-button");
 
 for (var i = 0; i < removeButtons.length; i++) {
@@ -28,22 +25,20 @@ for (var i = 0; i < removeButtons.length; i++) {
     });
 }
 
-// ----- Course page: the date box -----
+// Course page: date box
 var dateInput = document.getElementById("date");
 
 if (dateInput) {
-    // Build today's date in the format YYYY-MM-DD, for example 2026-11-16.
     var today = new Date();
     var month = String(today.getMonth() + 1).padStart(2, "0");
     var day = String(today.getDate()).padStart(2, "0");
     var todayText = today.getFullYear() + "-" + month + "-" + day;
 
-    dateInput.max = todayText;  // the calendar will not allow future dates
+    dateInput.max = todayText;
 
-    // When the teacher picks another date, reload the page for that date
-    // so the saved Present / Late / Absent options are shown.
+    // Reload the page for the chosen date
     dateInput.addEventListener("change", function () {
-        if (dateInput.value !== "") {
+        if (dateInput.value >= "2000-01-01") {
             window.location = "?date=" + dateInput.value;
         }
     });

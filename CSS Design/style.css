@@ -1,8 +1,6 @@
-/* Simple styles for the Student Attendance Management System */
+/* Student Attendance Management System */
 
-/* ----- Page ----- */
-/* The website is made for computer screens, so the page is never
-   narrower than 960px and never wider than 1100px. */
+/* Page */
 body {
     background-color: white;
     color: #222222;
@@ -10,7 +8,7 @@ body {
     font-size: 16px;
     min-width: 960px;
     max-width: 1100px;
-    margin: 0 auto;      /* centre the page */
+    margin: 0 auto;
     padding: 0 30px 40px 30px;
 }
 
@@ -27,7 +25,7 @@ h2 {
     padding-bottom: 5px;
 }
 
-/* ----- Navigation bar at the top of each page ----- */
+/* Navigation */
 nav {
     background-color: #1f4e79;
     color: white;
@@ -46,7 +44,7 @@ nav a:hover {
     text-decoration: underline;
 }
 
-/* ----- A simple bordered box for forms ----- */
+/* Boxes */
 .box {
     border: 1px solid #cccccc;
     border-radius: 4px;
@@ -55,7 +53,6 @@ nav a:hover {
     background-color: #fafafa;
 }
 
-/* Put the login box in the middle of the page */
 .login-page {
     text-align: center;
     padding-top: 40px;
@@ -66,7 +63,7 @@ nav a:hover {
     text-align: left;
 }
 
-/* ----- Forms ----- */
+/* Forms */
 label {
     display: block;
     margin-top: 12px;
@@ -86,7 +83,7 @@ input[type="date"] {
     font-size: 15px;
 }
 
-/* ----- Buttons, and links that look like buttons ----- */
+/* Buttons */
 button,
 a.button {
     display: inline-block;
@@ -107,7 +104,6 @@ a.button:hover {
     background-color: #1f4e79;
 }
 
-/* Remove buttons are red so they stand out */
 .remove-button {
     background-color: #c0392b;
 }
@@ -116,18 +112,15 @@ a.button:hover {
     background-color: #922b21;
 }
 
-/* The date box on the course page does not need to be full width */
 input.date-input {
     width: 200px;
     margin-bottom: 10px;
 }
 
-/* Keep the View Records and Remove buttons side by side */
 td.options {
     white-space: nowrap;
 }
 
-/* Centre the Present / Late / Absent options in the table */
 .center {
     text-align: center;
 }
@@ -138,7 +131,7 @@ input[type="radio"] {
     cursor: pointer;
 }
 
-/* ----- Tables ----- */
+/* Tables */
 table {
     border-collapse: collapse;
     margin-top: 10px;
@@ -157,24 +150,21 @@ th {
     color: #1f4e79;
 }
 
-/* Every second row gets a light grey background */
 tr:nth-child(even) td {
     background-color: #f5f5f5;
 }
 
-/* Buttons inside table cells need no extra space */
 td button,
 td a.button {
     margin-top: 0;
     padding: 5px 12px;
 }
 
-/* ----- Messages ----- */
+/* Messages */
 .error {
     color: #c0392b;
 }
 
-/* Messages sent from Flask, for example "Attendance saved." */
 .message {
     border-left: 4px solid #2e75b6;
     background-color: #eaf2fa;
