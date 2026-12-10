@@ -1,45 +1,68 @@
-# Student Attendance Management System
+<h1 align="center">Student Attendance Management System</h1>
 
-This is my project for **B100 Introduction to Computer Programming with
-Python**.
+<p align="center">
+  B100 Introduction to Computer Programming with Python<br>
+  <b>Emran Azizi</b>
+</p>
 
-**Student:** Emran Azizi
+---
 
 ## About the project
 
 A small system for a teacher to take attendance. The teacher can see the
-courses, add or remove students and mark each student as Present, Late or
-Absent. The system works out each student's attendance percentage.
+courses, add or remove students and mark each student as **Present**,
+**Late** or **Absent**. The system works out each student's attendance
+percentage.
 
 There are two versions that use the same Python classes:
 
-- a **terminal version** (`main.py`) with a menu
-- a **website version** (`app.py`) made with Flask, HTML, CSS and JavaScript
+| Version | File | Made with |
+|---------|------|-----------|
+| Terminal | `main.py` | Python only |
+| Website | `app.py` | Python (Flask), HTML, CSS, JavaScript |
 
 All the data is saved in CSV files, so nothing is lost when the program
 closes.
 
+---
+
 ## How to run
 
-**Terminal version** (no install needed):
+Download the project, open a terminal in the `Python Code` folder and run:
 
 ```
-cd "Python Code"
 python main.py
 ```
 
-**Website version** (needs Flask):
+Nothing needs to be installed. It only uses normal Python.
+
+This is the menu you will see:
 
 ```
-pip install flask
-cd "Python Code"
-python app.py
+==================================================
+   STUDENT ATTENDANCE MANAGEMENT SYSTEM
+==================================================
+
+----------- MENU -----------
+1. Show all courses
+2. Add a course
+3. Show the students in a course
+4. Add a student to a course
+5. Remove a student from a course
+6. Take attendance
+7. Show a student's records
+0. Exit
+Choose an option (0-7):
 ```
 
-Then open http://127.0.0.1:5000 and log in with:
+The website version is online, so it does not need to be run on your
+computer. Website login:
 
-- User ID: `Attendance`
-- Password: `12345`
+| User ID | Password |
+|---------|----------|
+| `Attendance` | `12345` |
+
+---
 
 ## Features
 
@@ -50,24 +73,26 @@ Then open http://127.0.0.1:5000 and log in with:
 - A student can join maximum 3 courses
 - Attendance cannot be saved for a future date
 
+---
+
 ## Project files
 
-| Folder | What is inside |
-|--------|----------------|
-| `Python Code/` | All the Python files |
-| `HTML Pages/` | The website pages |
-| `CSS Design/` | The style of the website |
-| `JavaScript/` | Small checks on the pages |
-| `Data Files/` | `students.csv`, `courses.csv`, `attendance.csv` |
+```
+Student_Attendance_System/
+├── Python Code/
+│   ├── main.py                 terminal menu (start here)
+│   ├── app.py                  website
+│   ├── attendance_system.py    loads, saves and manages the data
+│   ├── student.py              Student class
+│   ├── course.py               Course class
+│   └── attendance_record.py    AttendanceRecord class
+├── HTML Pages/                 website pages
+├── CSS Design/                 website style
+├── JavaScript/                 small checks on the pages
+└── Data Files/                 students.csv, courses.csv, attendance.csv
+```
 
-The Python files:
-
-- `main.py` - the terminal menu (start here)
-- `app.py` - the website
-- `attendance_system.py` - loads, saves and manages all the data
-- `student.py` - the Student class
-- `course.py` - the Course class
-- `attendance_record.py` - the AttendanceRecord class
+---
 
 ## What I used from the module
 
